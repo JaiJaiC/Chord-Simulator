@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 吉他和弦模拟器 Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+</head>
+<body>
+
+<div id="app">
+    <header>
+        <h1>🎸 Guitar Chord Studio</h1>
+        <div class="master-controls">
+            <div class="ctrl">
+                <label>音量 (dB)</label>
+                <input type="range" id="volume" min="-40" max="0" value="-15">
+            </div>
+            <div class="ctrl">
+                <label>混响 (Reverb)</label>
+                <input type="range" id="reverb" min="0" max="1" step="0.1" value="0.2">
+            </div>
+        </div>
+    </header>
+
+    <div class="guitar-container">
+        <div class="fretboard" id="fretboard">
+            <div class="string" data-string="0"></div>
+            <div class="string" data-string="1"></div>
+            <div class="string" data-string="2"></div>
+            <div class="string" data-string="3"></div>
+            <div class="string" data-string="4"></div>
+            <div class="string" data-string="5"></div>
+            
+            <div class="marker" style="left: 20%;"></div> <div class="marker" style="left: 36%;"></div> <div class="marker" style="left: 52%;"></div> <div class="marker" style="left: 68%;"></div> <div class="marker double" style="left: 92%;"></div> <div id="notes-layer"></div>
+        </div>
+        <div class="fret-numbers">
+            <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+        </div>
+    </div>
+
+    <main class="controls-area">
+        <div class="chord-section">
+            <h3>Major 大调</h3>
+            <div class="chord-grid" id="major-chords"></div>
+        </div>
+        <div class="chord-section">
+            <h3>Minor 小调</h3>
+            <div class="chord-grid" id="minor-chords"></div>
+        </div>
+        
+        <div class="info-display">
+            <div>当前和弦: <strong id="current-chord-name">请点击下方和弦</strong></div>
+            <div>音符组成: <span id="chord-notes-list">-</span></div>
+        </div>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
